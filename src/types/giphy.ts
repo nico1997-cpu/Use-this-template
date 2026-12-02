@@ -1,4 +1,33 @@
-// 📌 PASO 5 — Tipar la respuesta de GIPHY (DTO)
-// TODO: crea las interfaces GiphyImage, GiphyGif, GiphyPagination, GiphyMeta y GiphyResponse.
+// DTO (Data Transfer Object): la forma EXACTA en que Giphy responde.
+// Solo tipamos los campos que usamos; Giphy envía muchos más.
+export interface GiphyImage {
+url: string
+width: string // Giphy envía las medidas como texto
+height: string
+webp?: string
+}
+export interface GiphyGif {
+id: string
+title: string
+alt_text?: string
 
-export {}
+images: {
+fixed_width: GiphyImage
+original: GiphyImage
+}
+}
+export interface GiphyPagination {
+total_count: number
+count: number
+offset: number
+}
+export interface GiphyMeta {
+status: number
+msg: string
+response_id: string
+}
+export interface GiphyResponse {
+data: GiphyGif[]
+pagination: GiphyPagination
+meta: GiphyMeta
+}
